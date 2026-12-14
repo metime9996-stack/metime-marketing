@@ -7,6 +7,8 @@ export default authMiddleware({
     "/sign-up(.*)",
     "/api/properties(.*)",
     "/api/contact",
+    "/api/chat",
+    "/api/design",
   ],
 });
 

@@ -21,6 +21,21 @@ const TEAM = [
     role: 'Graphic Designer & Social Media Manager',
     image: '/team/member4.jpg',
   },
+  {
+    name: 'Iyad Omar',
+    role: 'SEO & Keyword Research Specialist',
+    image: '/team/member5.jpg',
+  },
+  {
+    name: 'Ahmed Sabry',
+    role: 'Company Blogger & Copywriter',
+    image: '/team/member6.jpg',
+  },
+  {
+    name: 'Norhan Abdallah',
+    role: 'Video Editor & Motion Graphics Designer',
+    image: '/team/member7.jpg',
+  },
 ];
 
 function Card({ person, hidden = false }) {
