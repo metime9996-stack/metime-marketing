@@ -27,6 +27,11 @@ const TEAM = [
     image: '/team/member5.jpg',
   },
   {
+    name: 'Shireen Hamza',
+    role: 'Account Manager',
+    image: '/team/member8.jpg',
+  },
+  {
     name: 'Ahmed Sabry',
     role: 'Company Blogger & Copywriter',
     image: '/team/member6.jpg',
