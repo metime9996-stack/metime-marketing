@@ -19,9 +19,12 @@ export async function POST(req) {
       );
     }
 
-    const apiKey = process.env.GEMINI_API_KEY;
+    const apiToken = process.env.CLOUDFLARE_API_TOKEN;
+    const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
 
-    if (!apiKey) {
+    if (!apiToken || !accountId) {
+      console.error("Cloudflare environment variables are missing.");
+
       return NextResponse.json(
         { reply: "خدمة إنشاء التصميمات غير متاحة حاليًا." },
         { status: 500 }
@@ -29,16 +32,15 @@ export async function POST(req) {
     }
 
     const response = await fetch(
-      "https://generativelanguage.googleapis.com/v1beta/interactions",
+      `https://api.cloudflare.com/client/v4/accounts/${accountId}/ai/run/@cf/black-forest-labs/flux-1-schnell`,
       {
         method: "POST",
         headers: {
+          "Authorization": `Bearer ${apiToken}`,
           "Content-Type": "application/json",
-          "x-goog-api-key": apiKey,
         },
         body: JSON.stringify({
-          model: "gemini-3.1-flash-image",
-          input: `Create a professional, high-quality advertising design for a digital marketing agency client.
+          prompt: `Create a professional, high-quality advertising design for a digital marketing agency client.
 
 Design request: ${prompt}
 
@@ -50,8 +52,8 @@ Create an attractive, polished visual composition suitable for social media adve
 
     const data = await response.json();
 
-    if (!response.ok) {
-      console.error("Image generation error:", response.status, data);
+    if (!response.ok || !data?.success) {
+      console.error("Cloudflare image error:", response.status, data);
 
       return NextResponse.json(
         { reply: "حصلت مشكلة أثناء إنشاء التصميم. جرب تاني." },
@@ -59,14 +61,10 @@ Create an attractive, polished visual composition suitable for social media adve
       );
     }
 
-    const imageOutput =
-      data?.output_image ||
-      data?.steps
-        ?.flatMap((step) => step.content || [])
-        ?.find((item) => item.type === "image");
+    const imageData = data?.result?.image;
 
-    if (!imageOutput?.data) {
-      console.error("No image returned:", data);
+    if (!imageData) {
+      console.error("No image returned from Cloudflare:", data);
 
       return NextResponse.json(
         { reply: "الموديل لم يرجع صورة. جرب وصفًا مختلفًا." },
@@ -76,8 +74,8 @@ Create an attractive, polished visual composition suitable for social media adve
 
     return NextResponse.json({
       reply: "اتفضل تصميمك من MeTime 🎨",
-      imageData: imageOutput.data,
-      mimeType: imageOutput.mime_type || "image/png",
+      imageData,
+      mimeType: "image/jpeg",
     });
 
   } catch (error) {
