@@ -9,6 +9,7 @@ export default authMiddleware({
     "/api/contact",
     "/api/chat",
     "/api/design",
+    "/api/db-test",
   ],
 });
 
